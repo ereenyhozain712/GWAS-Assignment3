@@ -349,8 +349,8 @@ model choices, which is why those choices are documented in this walkthrough.
 ## Reproduce everything
 
 ```bash
-git clone https://github.com/<your-username>/<repo-name>.git
-cd <repo-name>
+git clone https://github.com/ereenyhozain712/GWAS-Assignment3.git
+cd GWAS-Assignment3
 Rscript scripts/00_install.R
 
 # test data (included in the repo)
