@@ -26,6 +26,9 @@ and in about two minutes on the full data (35,944 SNPs × 281 lines × 9 traits)
 │   ├── African_SNPs_hmp.txt         # genotypes, HapMap (78,453 SNPs x 298 lines)
 │   ├── Phenotype_African.txt        # 9 traits x 281 lines
 │   └── African_GWAS_MSS.txt         # significant SNPs reported in the paper
+├── data/annotation/             # soybean gene annotation, Wm82.a1 (for candidate genes)
+│   ├── glyma.Wm82.gnm1.ann1.DvBy.gene_models_main.gff3.gz   # gene positions
+│   └── glyma.Wm82.gnm1.ann1.DvBy.info_annot.txt.gz          # gene functions
 └── results/
     ├── qc/                      # QC summaries + MAF histogram
     ├── test/                    # expected output for the test data
@@ -43,6 +46,16 @@ The data come from the paper's Figshare project. All three files are included in
 | `African_SNPs_hmp.txt` | Genotypes in HapMap format: 78,453 SNPs × 298 soybean lines, 20 chromosomes (~50 MB) |
 | `Phenotype_African.txt` | 281 lines × 9 traits (SDW, RDW, NDW/SDW ratio, NN, NDW, SDWi/SDWf, RDWi/RDWf, nNDW, NDW/RDW ratio) |
 | `African_GWAS_MSS.txt` | Genotypes of the significant SNPs reported in the paper (used to check our hits) |
+
+**Gene annotation (for the bonus candidate-gene step)**: downloaded from the SoyBase / LegumeInfo data store,
+https://data.legumeinfo.org/Glycine/max/annotations/Wm82.gnm1.ann1.DvBy/, and stored in `data/annotation/`:
+
+| File | Content |
+|---|---|
+| `glyma.Wm82.gnm1.ann1.DvBy.gene_models_main.gff3.gz` | Positions of all genes on the Williams 82 assembly 1 genome (17 MB) |
+| `glyma.Wm82.gnm1.ann1.DvBy.info_annot.txt.gz` | Function of each gene: Pfam, Panther, GO terms, best Arabidopsis hit (2.5 MB) |
+
+Assembly 1 was chosen because it matches the SNP positions (see section 6.3).
 
 **Test data** (`test_data/`) is small enough for GitHub:
 - **Genotype:** chromosome 18 only, in the same HapMap format as the full file.
@@ -275,11 +288,11 @@ The other 7 traits have no SNP passing Bonferroni. Their strongest p-values are 
 1. **Find the reference assembly.** SNP positions only make sense on the genome they were called on.
    In this file, chromosome 18 reaches 62.3 Mb and chromosome 20 reaches 46.8 Mb. That matches
    **Williams 82 assembly 1 (Wm82.a1, Glyma1.01)**, whose chr18 is 62.3 Mb, and not the later assemblies, whose chr18 is about 58 Mb.
-2. **Download the matching annotation** from the SoyBase / LegumeInfo data store
-   (https://data.legumeinfo.org/Glycine/max/annotations/Wm82.gnm1.ann1.DvBy/) and save both files,
+2. **Get the matching annotation.** We downloaded the Wm82.a1 annotation from the SoyBase / LegumeInfo data store
+   (https://data.legumeinfo.org/Glycine/max/annotations/Wm82.gnm1.ann1.DvBy/). Both files are included in this repo,
    still compressed, in `data/annotation/`:
-   - `glyma.Wm82.gnm1.ann1.DvBy.gene_models_main.gff3.gz`: gene positions
-   - `glyma.Wm82.gnm1.ann1.DvBy.info_annot.txt.gz`: gene functions (Pfam, GO, best Arabidopsis hit)
+   - `glyma.Wm82.gnm1.ann1.DvBy.gene_models_main.gff3.gz`: gene positions (GFF3)
+   - `glyma.Wm82.gnm1.ann1.DvBy.info_annot.txt.gz`: gene functions (Pfam, Panther, GO, best Arabidopsis hit)
 3. **Run** `Rscript scripts/03_interpret_results.R` (and/or with `test`). For every significant SNP, the script
    writes the genes within ± 100 kb to `results/<test|full>/candidate_genes.csv`, with their distance to the SNP and their
    functional description (columns `gff_note`, `Pfam`, `Panther`, `GO`, `arabi-symbol`, `arabi-defline`). Set `WINDOW` at the top of the script to the LD-decay distance reported in the paper, if it differs.
@@ -362,7 +375,12 @@ Rscript scripts/03_interpret_results.R test
 Rscript scripts/01_preprocess.R
 Rscript scripts/02_run_gwas.R
 Rscript scripts/03_interpret_results.R
+
+# the bonus candidate-gene step is part of 03_interpret_results.R and uses the
+# annotation files in data/annotation/ (included): see results/*/candidate_genes.csv
 ```
+
+All data needed to reproduce every result, the bonus included, are in this repository.
 
 ## References
 - Genome-Wide Association Analyses Reveal the Genetic Basis of Symbiotic Nitrogen Fixation in African Soybean.
