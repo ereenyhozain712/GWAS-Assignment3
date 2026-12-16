@@ -362,26 +362,100 @@ model choices, which is why those choices are documented in this walkthrough.
 
 ## Reproduce everything
 
+All data needed (genotypes, phenotypes, the paper's SNP list and the gene annotation) are included in this repository.
+There are two ways to run the workflow. Both use the same scripts and give identical results.
+
+> **Note:** `results/` already contains the expected outputs of this workflow, so the plots and tables can be viewed
+> without running anything. Running the scripts regenerates them and overwrites these files with identical results.
+> `results/full/` in the repository contains only the summary files and one Manhattan and one QQ plot per trait;
+> the full per-SNP result tables are recreated when the full analysis is run. To compare a new run with the stored
+> results, first copy the `results/` folder (e.g. to `results_expected/`).
+
+### Way 1: R Console in RStudio (recommended)
+
+**Requirements:** R (≥ 4.2) and RStudio, plus an internet connection the first time (to download the repository
+and install the packages). No git and no terminal needed.
+
+Paste this into the RStudio **Console**:
+
+```r
+# 1. download the repository from GitHub and unzip it
+download.file("https://github.com/ereenyhozain712/GWAS-Assignment3/archive/refs/heads/main.zip",
+              "GWAS-Assignment3.zip", mode = "wb")
+unzip("GWAS-Assignment3.zip")
+setwd("GWAS-Assignment3-main")
+
+# 2. install the R packages (only needed once)
+source("scripts/00_install.R")
+
+# 3. run the workflow on the TEST data  -> results/test/
+commandArgs <- function(...) "test"
+source("scripts/01_preprocess.R")
+source("scripts/02_run_gwas.R")
+source("scripts/03_interpret_results.R")
+
+# 4. run the workflow on the FULL data  -> results/full/
+commandArgs <- function(...) "full"
+source("scripts/01_preprocess.R")
+source("scripts/02_run_gwas.R")
+source("scripts/03_interpret_results.R")
+
+rm(commandArgs)
+```
+
+How it works:
+- The scripts normally read `test` or `full` from the terminal command line. The line
+  `commandArgs <- function(...) "test"` supplies that value inside R instead.
+- `rm(commandArgs)` removes this setting at the end.
+
+Instead of step 1, you can also click **Code → Download ZIP** on the GitHub page, unzip it, and in RStudio choose
+*Session → Set Working Directory → Choose Directory…* to select the unzipped folder.
+
+### Way 2: Terminal (cmd, PowerShell, MobaXterm, macOS / Linux terminal)
+
+**Requirements:** the terminal must have:
+1. **git**, to clone the repository. Check with `git --version`; install it from https://git-scm.com.
+   Alternatively, download the ZIP from GitHub (*Code → Download ZIP*) and `cd` into the unzipped folder.
+2. **R with `Rscript` on the PATH**, so the terminal can find R. Check with `Rscript --version`.
+   - On Windows this often fails even when R is installed. Add R's `bin` folder (e.g. `C:\Program Files\R\R-4.5.x\bin`)
+     to the PATH, or use Way 1.
+   - In MobaXterm / WSL, the terminal uses a separate Linux R, which needs its own installation of the packages.
+3. **The R packages** rMVP, bigmemory, data.table, dplyr and ggplot2, installed by `scripts/00_install.R`.
+4. **An internet connection** the first time, for cloning and package installation.
+
 ```bash
 git clone https://github.com/ereenyhozain712/GWAS-Assignment3.git
 cd GWAS-Assignment3
 Rscript scripts/00_install.R
 
-# test data (included in the repo)
+# test data  -> results/test/
 Rscript scripts/01_preprocess.R test
 Rscript scripts/02_run_gwas.R test
 Rscript scripts/03_interpret_results.R test
 
-# full data (included in data/raw/)
+# full data  -> results/full/
 Rscript scripts/01_preprocess.R
 Rscript scripts/02_run_gwas.R
 Rscript scripts/03_interpret_results.R
-
-# the bonus candidate-gene step is part of 03_interpret_results.R and uses the
-# annotation files in data/annotation/ (included): see results/*/candidate_genes.csv
 ```
 
-All data needed to reproduce every result, the bonus included, are in this repository.
+### Where to find the results
+
+Results are written inside the repository folder:
+- **Test run:** `results/test/`
+- **Full run:** `results/full/`
+
+The key files are:
+
+| File | Content |
+|---|---|
+| `significant_SNPs.csv` | SNPs passing the Bonferroni threshold |
+| `summary_lambda_significant.csv` | λ, threshold and number of hits for each trait and model |
+| `candidate_genes.csv` | Genes within ± 100 kb of each hit, with their functions (bonus) |
+| `*.Multracks-Manhattan.jpg`, `*.Multraits-QQplot.jpg` | Manhattan and QQ plots |
+
+In RStudio, open them from the **Files** pane (*More → Go To Working Directory*), or with
+`View(read.csv("results/test/significant_SNPs.csv"))`.
 
 ## References
 - Genome-Wide Association Analyses Reveal the Genetic Basis of Symbiotic Nitrogen Fixation in African Soybean.
