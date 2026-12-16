@@ -22,13 +22,14 @@ and in about two minutes on the full data (35,944 SNPs × 281 lines × 9 traits)
 ├── test_data/                   # small subset for testing the workflow
 │   ├── African_SNPs_chr18_hmp.txt   # chromosome 18 only (6,533 SNPs x 298 lines)
 │   └── Phenotype_test.txt           # one trait: SDWi/SDWf
-├── data/raw/                    # full data (from the paper's Figshare project)
-│   ├── African_SNPs_hmp.txt         # genotypes, HapMap (78,453 SNPs x 298 lines)
-│   ├── Phenotype_African.txt        # 9 traits x 281 lines
-│   └── African_GWAS_MSS.txt         # significant SNPs reported in the paper
-├── data/annotation/             # soybean gene annotation, Wm82.a1 (for candidate genes)
-│   ├── glyma.Wm82.gnm1.ann1.DvBy.gene_models_main.gff3.gz   # gene positions
-│   └── glyma.Wm82.gnm1.ann1.DvBy.info_annot.txt.gz          # gene functions
+├── data/
+│   ├── raw/                     # full data (from the paper's Figshare project)
+│   │   ├── African_SNPs_hmp.txt     # genotypes, HapMap (78,453 SNPs x 298 lines)
+│   │   ├── Phenotype_African.txt    # 9 traits x 281 lines
+│   │   └── African_GWAS_MSS.txt     # significant SNPs reported in the paper
+│   └── annotation/              # soybean gene annotation, Wm82.a1 (for candidate genes)
+│       ├── glyma.Wm82.gnm1.ann1.DvBy.gene_models_main.gff3.gz   # gene positions
+│       └── glyma.Wm82.gnm1.ann1.DvBy.info_annot.txt.gz          # gene functions
 └── results/
     ├── qc/                      # QC summaries + MAF histogram
     ├── test/                    # expected output for the test data
