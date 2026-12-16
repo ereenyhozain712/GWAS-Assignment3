@@ -139,6 +139,21 @@ carriers for reliable tests, so they are removed.
 
 ![MAF](results/qc/MAF_after_QC.png)
 
+**Where to find the preprocessed data:** step 1 writes its output inside the repository folder, to
+`data/processed_test/` (test data) or `data/processed/` (full data):
+
+| File | Content |
+|---|---|
+| `geno_qc.num` | Genotypes after QC, coded 0/1/2 (SNPs in rows, lines in columns) |
+| `geno_qc.map` | SNP name, chromosome and position of each SNP kept |
+| `geno_qc.ind` | IDs of the lines kept, in the same order as the `.num` columns |
+| `phenotype.txt` | Formatted phenotype file ("TGx " prefix removed, file-safe trait names) |
+| `QC_summary.csv` | Number of SNPs removed and kept at each QC step |
+| `MAF_after_QC.png` | Histogram of minor allele frequencies after filtering |
+
+These files are regenerated every time step 1 runs, so they are not stored in the repository. Copies of the QC summaries
+and the MAF histogram are kept in `results/qc/`.
+
 ### 3.4 Covariates: population structure and relatedness
 These are computed by `MVP.Data()` in step 4:
 - **PCA** (`filePC = TRUE`, 5 PCs kept; the first 3 are used in the models): the PCs capture population structure,
