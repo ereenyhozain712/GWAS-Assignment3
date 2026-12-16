@@ -1,0 +1,6 @@
+step,n
+raw SNPs,6533
+SNPs missing > 10%,0
+SNPs with MAF < 0.05,3319
+SNPs kept,3214
+individuals kept,281

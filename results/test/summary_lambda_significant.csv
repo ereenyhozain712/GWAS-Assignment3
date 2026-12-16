@@ -1,0 +1,4 @@
+Trait,Model,n_SNPs,Bonferroni,lambda,n_significant,min_P
+SDWi_SDWf,FarmCPU,3212,1.56e-05,0.972,4,4.64e-11
+SDWi_SDWf,GLM,3214,1.56e-05,0.875,1,2.6e-08
+SDWi_SDWf,MLM,3214,1.56e-05,0.754,1,2.25e-07

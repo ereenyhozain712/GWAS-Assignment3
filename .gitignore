@@ -1,0 +1,24 @@
+# data: raw genotypes come from Figshare (see README); processed files are regenerated
+data/processed/
+data/processed_test/
+data/annotation/
+# rMVP intermediates
+*.bin
+*.desc
+mvp.*
+# full-data results: keep summaries + one Manhattan and one QQ figure per trait
+results/full/*.GLM.csv
+results/full/*.MLM.csv
+results/full/*.FarmCPU.csv
+results/full/*Circular-Manhattan.jpg
+results/full/*SNP-Density.jpg
+results/full/*.Rectangular-Manhattan.jpg
+results/full/*.QQplot.jpg
+results/full/*Multraits-Manhattan.jpg
+results/full/*Multracks-QQplot.jpg
+results/full/*.PCA_2D.jpg
+results/full/*.Phe_Dist.jpg
+results/full/*.log
+.Rhistory
+.RData
+.Rproj.user/
